@@ -207,3 +207,15 @@ body.it-academy .side{padding:18px 14px}body.it-academy .side .nav button{min-he
 body.speaking-academy .hero{min-height:180px}
 @media(max-width:1000px){body:not(.it-academy) .list{grid-template-columns:repeat(3,minmax(0,1fr))}.level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){body:not(.it-academy) main{padding:12px}body:not(.it-academy) .hero,body:not(.it-academy) #app>.hero:first-child{min-height:180px;padding:20px}body:not(.it-academy) .list{grid-template-columns:repeat(2,minmax(0,1fr))}.vocab-options{grid-template-columns:1fr}.vocab-grid{grid-template-columns:1fr}.level-grid{grid-template-columns:1fr}.track{min-height:198px!important}}
+/* v7 — compact navigation, independent icon and bilingual label */
+body.it-academy .nav{gap:4px}
+body.it-academy .nav button{min-width:0;min-height:43px!important;padding:7px 9px!important;gap:8px!important;font-size:13px!important;font-weight:600!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden}
+body.it-academy .nav button>span:not(.ui-bilingual){font-size:15px!important;width:19px!important;flex:0 0 19px!important;text-align:center;display:inline-block!important}
+body.it-academy .nav button .ui-bilingual{display:block!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;font-size:12.5px!important;color:inherit!important;white-space:nowrap!important;text-align:left}
+body.it-academy .nav button .ui-ar{display:block!important;font-size:9.5px!important;width:auto!important;margin:2px 0 0!important;line-height:1.15!important;text-align:left!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+body.it-academy .side>a{font-size:12px!important;white-space:nowrap;padding:8px 9px!important;margin-bottom:7px!important}
+body.it-academy .side>a .ui-ar{display:block!important;font-size:9px!important;margin:2px 0 0!important}
+body.it-academy .side .brand{margin-bottom:12px!important}
+body.it-academy .nav .ui-nav-label{padding:5px 8px;font-size:11px!important}
+@media(min-width:721px) and (max-width:900px){body.it-academy .shell{grid-template-columns:218px minmax(0,1fr)}body.it-academy .side{padding:15px 9px}}
+@media(max-width:720px){body.it-academy .nav button{flex-shrink:0;min-width:max-content}.it-academy .nav button .ui-ar{overflow:visible}}
