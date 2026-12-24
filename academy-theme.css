@@ -174,3 +174,36 @@ body.speaking-academy .panel{background:#fffffffa!important}
 @media(max-width:900px){body.it-academy .shell{grid-template-columns:205px minmax(0,1fr)}body.it-academy .side{padding:20px 12px}body.it-academy .main{padding:22px 17px}body.speaking-academy .layout{grid-template-columns:240px minmax(0,1fr)}}
 @media(max-width:720px){body:not(.it-academy) main{padding:21px 12px 42px}body:not(.it-academy) header.top{position:static;padding:12px 14px;gap:8px}body:not(.it-academy) .top .brand{gap:8px}.hero,.academy-hero{border-radius:18px!important}body:not(.it-academy) .hero,body:not(.it-academy) #app>.hero:first-child{min-height:230px;padding:27px 20px}body:not(.it-academy) .hero h1{font-size:34px}.hero p{font-size:14px}.grid{gap:13px;margin:17px 0}.track{min-height:260px!important;padding:20px}.card,.panel{padding:17px!important;border-radius:15px!important}.stat{padding:13px!important}.stats{gap:7px}.tile,.course-tile{padding:14px!important;min-height:110px!important}body.it-academy .shell{display:block}body.it-academy .side{height:auto;position:static;padding:14px}body.it-academy .side .brand{margin-bottom:12px!important}body.it-academy .side a{display:inline-block!important;padding:7px 9px!important;margin:0 5px 8px 0!important}body.it-academy .side .nav{display:flex;overflow:auto}body.it-academy .side .nav button{flex-shrink:0;min-height:42px}body.it-academy .main{padding:17px 12px}body.it-academy .hero{min-height:180px;padding:20px}.ui-nav-label{display:none}body.speaking-academy .layout{grid-template-columns:1fr}.chat{min-height:250px;padding:11px!important}.scenario{padding:10px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+/* Compact academy layout, version 6 */
+body{font-size:14px}
+body:not(.it-academy) main{max-width:1360px;padding:22px 24px 36px}
+body:not(.it-academy) header.top{padding:10px 24px}
+body:not(.it-academy) .hero,body:not(.it-academy) #app>.hero:first-child{min-height:235px;padding:25px 33px;margin-bottom:14px}
+body:not(.it-academy) .hero h1{font-size:clamp(30px,3.9vw,49px);margin:7px 0}
+.hero p{font-size:14px;line-height:1.65;margin:7px 0}
+.track{min-height:230px!important;padding:20px!important}
+.card,.panel{padding:16px!important;margin-bottom:13px;border-radius:15px!important}
+.stat{padding:12px!important}.stats{gap:10px!important;margin:12px 0!important}
+body:not(.it-academy) .list{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.tile,.course-tile{min-height:94px!important;padding:12px!important;border-radius:12px!important}
+.tile strong{font-size:14px}.tile .en{font-size:13px}
+.ui-ar{font-size:.76em!important}
+.buttons{gap:7px!important}.buttons button,.buttons a{padding:8px 13px!important;min-height:36px}
+.question{padding:12px;margin:8px 0}.phrase{padding:10px 12px}.phrase b{font-size:15px}
+.vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.vocab-item{border:1px solid #d9e9e8;background:#f6fbfa;border-radius:10px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vocab-item b,.vocab-item small{display:block}.vocab-item small{font-size:12px;color:#506b7c;text-align:left;margin-top:3px}
+.sound-btn{padding:6px 10px!important;min-width:34px}
+.vocab-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.vocab-options .choice{margin:0;padding:8px!important;text-align:center;width:100%}
+.level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.level-mini{padding:13px;border-radius:12px;border:1px solid #d9e7e7;background:linear-gradient(145deg,#f9fcfc,#edf7f5);display:flex;flex-direction:column;gap:6px}
+.level-mini small{color:#55717b;text-align:left}.level-mini span{font-size:12px}
+.mini-bar{height:6px;border-radius:99px;background:#d6e5e7;overflow:hidden}.mini-bar i{display:block;background:#198e7a;height:100%}
+.skill-input{width:100%;border:1px solid #cbdde3;padding:10px;border-radius:9px;background:#fff;color:#21374b;font-size:14px;box-sizing:border-box;margin-bottom:8px}
+.compact-btn{padding:8px 13px!important}
+body.it-academy .main{padding:18px 22px 36px}body.it-academy .hero{min-height:175px;padding:20px 25px}
+body.it-academy .side{padding:18px 14px}body.it-academy .side .nav button{min-height:40px}
+body.speaking-academy .hero{min-height:180px}
+@media(max-width:1000px){body:not(.it-academy) .list{grid-template-columns:repeat(3,minmax(0,1fr))}.level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){body:not(.it-academy) main{padding:12px}body:not(.it-academy) .hero,body:not(.it-academy) #app>.hero:first-child{min-height:180px;padding:20px}body:not(.it-academy) .list{grid-template-columns:repeat(2,minmax(0,1fr))}.vocab-options{grid-template-columns:1fr}.vocab-grid{grid-template-columns:1fr}.level-grid{grid-template-columns:1fr}.track{min-height:198px!important}}
