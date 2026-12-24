@@ -7,7 +7,7 @@ const css=document.createElement('style');
 css.textContent=`
 html[dir=ltr] body{direction:ltr}
 html[dir=ltr] .nav button,html[dir=ltr] .tile,html[dir=ltr] .scenario,html[dir=ltr] .lesson,html[dir=ltr] .course-tile,html[dir=ltr] .level-card{text-align:left}
-html[dir=ltr] .nav button.active{box-shadow:inset 3px 0 #24b59d}
+html[dir=ltr] #nav::before{display:none!important} .ui-nav-label{color:#b9c9d7;font-size:13px;letter-spacing:.02em;padding:4px 10px} html[dir=ltr] .nav button.active{box-shadow:inset 3px 0 #24b59d}
 html[dir=ltr] .track .en,html[dir=ltr] .scenario small{text-align:left}
 html[dir=ltr] .example{border-right:0;border-left:3px solid #28a98f}
 html[dir=ltr] .chat .msg.tutor{align-self:flex-start}
@@ -23,7 +23,7 @@ h1 .ui-ar,h2 .ui-ar,h3 .ui-ar,.tile strong .ui-ar,.course-tile b .ui-ar,.scenari
 document.head.append(css);document.documentElement.lang='en';document.documentElement.dir='ltr';
 function make(en,ar){const span=document.createElement('span');span.className='ui-bilingual';span.append(document.createTextNode(en+' '));const a=document.createElement('small');a.className='ui-ar';a.lang='ar';a.dir='rtl';a.textContent='('+ar+')';span.appendChild(a);return span}
 function setPair(primary,secondary,en,ar,rest=''){if(!primary||!secondary||primary.querySelector('.ui-bilingual')||!arRe.test(ar)||!en||arRe.test(en))return;primary.replaceChildren(make(en,ar));if(rest){secondary.textContent=rest;secondary.dir='ltr'}else{secondary.classList.add('ui-pair-hidden');secondary.setAttribute('aria-hidden','true')}}
-function pairs(){
+function pairs(){ const nav=document.getElementById('nav'); if(nav&&!nav.querySelector('.ui-nav-label')){const label=document.createElement('div');label.className='ui-nav-label';label.append(make('Learning space','مساحة التعلم'));nav.prepend(label)} 
  document.querySelectorAll('.tile').forEach(e=>{const a=e.querySelector('strong'),b=e.querySelector('span.en');if(a&&b)setPair(a,b,clean(b.textContent),clean(a.textContent))});
  document.querySelectorAll('.scenario').forEach(e=>{const a=e.querySelector('b'),b=e.querySelector('small');if(a&&b){let parts=clean(b.textContent).split(' · ');if(parts.length===2)setPair(a,b,parts[1],clean(a.textContent),parts[0])}});
  document.querySelectorAll('.course-tile').forEach(e=>{const a=e.querySelector('b'),b=e.querySelector('.en');if(a&&b)setPair(a,b,clean(b.textContent),clean(a.textContent))});
@@ -43,13 +43,14 @@ function translate(s) {
  if(m&&dictionary.has(m[2]))return[m[1]+'. '+dictionary.get(m[2])+' · '+m[3]+' min',m[2]+' · '+m[3]+' دقائق'];
  m=t.match(/^(.*?)\s*·\s*(\d+)\s*(?:دقيقة|دقائق)$/);
  if(m&&dictionary.has(m[1]))return[dictionary.get(m[1])+' · '+m[2]+' min',t];
+ m=t.match(/^\((\d+)\s*درس\)$/);if(m)return[m[1]+' lessons',m[1]+' درس'];
  m=t.match(/^([ABC][12]|PRO)\s*·\s*(.+?)\s*\((\d+)\s*درس\)$/);
  if(m&&dictionary.has(m[2]))return[m[1]+' · '+dictionary.get(m[2])+' ('+m[3]+' lessons)',m[2]+' · '+m[3]+' درس'];
  m=t.match(/^([ABC][12]|PRO)\s*·\s*(.+)$/);
  if(m&&dictionary.has(m[2]))return[m[1]+' · '+dictionary.get(m[2]),m[2]];
  m=t.match(/^([\d/ ]+)(?:\s*)(درسًا|درساً|درس|دروس|دقيقة|دقائق|جلسة|جلسات|مستويات|أقسام|إجابة|سؤال|خطأ|د)$/);
  if(m){let u={'درسًا':'lessons','درساً':'lessons','درس':'lessons','دروس':'lessons','دقيقة':'min','دقائق':'min','د':'min','جلسة':'sessions','جلسات':'sessions','مستويات':'levels','أقسام':'sections','إجابة':'answers','سؤال':'questions','خطأ':'mistakes'}[m[2]];return[m[1].trim()+' '+u,t]}
- m=t.match(/^تقدمك:\s*(.*)$/);if(m)return['Your progress: '+m[1].replace(/درس[ًااً]?/g,'lessons'),t];
+ m=t.match(/^تقدمك:\s*(.*)$/);if(m)return['Your progress: '+m[1].replace(/درس[اًً]*/g,'lessons'),t];
  m=t.match(/^النتيجة:\s*(.*)$/);if(m)return['Score: '+m[1].replace('شرط الاجتياز','required to pass'),t];
  m=t.match(/^اختر الترجمة الصحيحة:\s*(.*)$/);if(m)return['Choose the correct translation:',m[1]];
  m=t.match(/^اختر الترجمة العربية:\s*(.*)$/);if(m)return['Choose the Arabic translation: '+m[1], 'اختر الترجمة العربية'];
@@ -72,6 +73,7 @@ function translate(s) {
  m=t.match(/^(.+)\s*·\s*Lesson explanation$/);if(m)return['Lesson explanation',m[1]];
  m=t.match(/^(.+)\s*·\s*Examples$/);if(m)return['Practical examples',m[1]];
  m=t.match(/^VOICE PRACTICE\s*·\s*تدريب صوتي مجاني$/);if(m)return['VOICE PRACTICE · FREE','تدريب صوتي مجاني'];
+ m=t.match(/^اكتب حوارًا أو فقرة من 5–8 جمل عن (.*?) باستخدام القاعدة والتعبيرات أعلاه\. اجعلها مناسبة لموقف حقيقي في حياتك\.$/);if(m)return['Write a 5–8 sentence dialogue or paragraph about this lesson. Use the rule and expressions above in a real-life situation.',t];
  m=t.match(/^أجبت على (\d+) مواقف، منها (\d+) باستخدام العبارات المستهدفة\.$/);if(m)return['You answered '+m[1]+' prompts; '+m[2]+' matched the target expressions.',t];
  // Preserve existing bilingual labels in English-first form.
  m=t.match(/^(.+?)\s*·\s*(.+)$/);if(m&&dictionary.has(m[1])&&!arRe.test(m[2]))return[dictionary.get(m[1])+' · '+m[2],m[1]];
