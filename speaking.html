@@ -23,5 +23,6 @@ function updateMic(){let btn=$('mic');btn.disabled=!Recognition||pending||finish
 function stopRecognition(){recognitionId++;if(rec){try{rec.abort()}catch{}rec=null}recording=false;updateMic()}
 function mic(){if(recording){rec?.stop();return}if(!Recognition||pending||finished)return;stopSpeech();let session=++recognitionId,listener=new Recognition();rec=listener;listener.lang=$('accent').value;listener.interimResults=false;listener.continuous=false;listener.onstart=()=>{if(session!==recognitionId)return;recording=true;updateMic();$('status').textContent='جاري الاستماع… تحدث بالإنجليزية.'};listener.onresult=e=>{if(session!==recognitionId)return;$('response').value=Array.from(e.results).map(r=>r[0].transcript).join(' ');$('status').textContent='تم تحويل كلامك إلى نص؛ راجعه ثم اضغط إرسال الرد.'};listener.onerror=e=>{if(session!==recognitionId)return;$('status').textContent=e.error==='not-allowed'?'لم يتم السماح باستخدام المايك. استخدم الكتابة أو فعّل الإذن من المتصفح.':'لم يتم التعرف على الكلام. جرّب مرة أخرى أو اكتب ردك.'};listener.onend=()=>{if(session!==recognitionId)return;recording=false;rec=null;updateMic()};try{listener.start()}catch{$('status').textContent='تعذر تشغيل المايك. اكتب إجابتك.'}}
 $('response').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitAnswer()}});window.addEventListener('pagehide',()=>{stopRecognition();stopSpeech()});setTrack(track);
-</script></body></html>
+</script><script src="ui-language.js"></script></body></html>
+
 
